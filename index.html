@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf4ef">
+<title>Мы · с 5.09.2025</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='38' cy='50' r='26' fill='%23f2b8c0'/><circle cx='62' cy='50' r='26' fill='%23c9c2ea' fill-opacity='.8'/></svg>">
+<style>
+:root{
+  --bg:#fbf4ef; --paper:#fffaf6; --ink:#4a3f45; --soft:#9a8a92; --line:#ecdfd8;
+  --rose:#f2b8c0; --rose2:#e8909d; --lav:#c9c2ea; --sage:#c4d8c4; --peach:#f6d3b8;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text","Segoe UI",Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;
+  background:radial-gradient(40vmax 40vmax at 15% 10%,#fde1e4 0,transparent 60%),
+             radial-gradient(35vmax 35vmax at 90% 30%,#e8e3f8 0,transparent 60%),
+             radial-gradient(40vmax 40vmax at 50% 100%,#e3efe1 0,transparent 60%);
+  animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3vmax,-2vmax) rotate(4deg)}}
+.wrap{max-width:820px;margin:0 auto;padding:28px 20px 120px}
+.cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+header{display:flex;justify-content:space-between;align-items:center}
+.iconbtn{border:0;background:transparent;color:var(--soft);font-size:13px;cursor:pointer;padding:8px 0;letter-spacing:.12em;text-transform:uppercase}
+.iconbtn:hover{color:var(--ink)}
+
+/* hero */
+.hero{text-align:center;padding:56px 0 30px}
+.orbs{position:relative;width:180px;height:120px;margin:0 auto 26px}
+.orb{position:absolute;top:10px;width:100px;height:100px;border-radius:50%;mix-blend-mode:multiply;filter:blur(.3px)}
+.orb.a{left:10px;background:radial-gradient(circle at 35% 35%,#fbd5da,var(--rose));animation:orbA 6s ease-in-out infinite}
+.orb.b{right:10px;background:radial-gradient(circle at 35% 35%,#e4e0f7,var(--lav));animation:orbB 6s ease-in-out infinite}
+@keyframes orbA{50%{transform:translateX(14px)}}
+@keyframes orbB{50%{transform:translateX(-14px)}}
+.names{font-size:clamp(34px,8vw,58px);line-height:1;font-weight:400;letter-spacing:-.01em}
+.names i{color:var(--rose2);font-style:italic;padding:0 .15em}
+.since{margin-top:12px}
+.big{margin-top:38px;font-size:clamp(84px,22vw,168px);line-height:.9;font-weight:300;letter-spacing:-.05em}
+.big small{display:block;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin-top:14px;font-weight:400}
+.ymd{margin-top:22px;font-size:20px}
+.ticker{margin-top:10px;font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px;letter-spacing:.06em}
+
+section{margin-top:64px}
+h2{font-size:28px;font-weight:400;margin:6px 0 20px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stat{background:var(--paper);border-radius:var(--r);padding:18px;border:1px solid var(--line)}
+.stat b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--soft)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.stat.rose{background:#fde8ea;border-color:#f8d6da}
+.stat.lav{background:#efecfa;border-color:#e2ddf5}
+.stat.sage{background:#eaf2e8;border-color:#d9e8d6}
+.stat.peach{background:#fdeee2;border-color:#f6dfcb}
+
+/* milestones */
+.ms{display:flex;flex-direction:column;gap:10px}
+.m{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:18px}
+.m .t{font-size:15px}.m .d{font-size:13px;color:var(--soft);text-align:right}
+.bar{grid-column:1/-1;height:6px;border-radius:9px;background:#f3e9e4;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--rose),var(--lav));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.m.done{opacity:.55}.m.done .bar i{background:var(--sage)}
+
+/* thread of days */
+.threadhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.months{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.month{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:start}
+.month .mn{font-size:12px;color:var(--soft);padding-top:2px;letter-spacing:.04em}
+.dots{display:flex;flex-wrap:wrap;gap:5px}
+.dot{width:14px;height:14px;border-radius:50%;background:#efdcd7;border:0;cursor:pointer;transition:transform .2s;padding:0}
+.dot:hover{transform:scale(1.5)}
+.dot.mem{background:var(--rose2);box-shadow:0 0 0 3px #fbd9de}
+.dot.today{background:var(--lav);animation:pulse 2s infinite}
+.dot.anniv{background:var(--peach);box-shadow:0 0 0 3px #fbe5d3}
+.dot.mem.anniv{background:var(--rose2)}
+.dot.future{background:transparent;border:1px dashed #e2cfc8;cursor:default}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #e7e2f8}}
+
+/* memories */
+.add{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:22px;border:1.5px dashed #e6c9c9;background:rgba(255,250,246,.6);border-radius:var(--r);color:var(--rose2);font-size:15px;cursor:pointer;transition:background .2s}
+.add:hover{background:#fff}
+.board{columns:3 220px;column-gap:18px;margin-top:22px}
+.pol{break-inside:avoid;background:#fff;padding:10px 10px 14px;border-radius:6px;margin:0 0 22px;box-shadow:0 10px 26px -14px rgba(120,80,90,.35);transform:rotate(var(--rot));transition:transform .35s;cursor:pointer;position:relative}
+.pol:hover{transform:rotate(0) scale(1.02)}
+.pol img{width:100%;display:block;border-radius:3px;background:#f4ece8}
+.pol .tape{position:absolute;top:-9px;left:50%;width:70px;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(201,194,234,.55)}
+.pol .cap2{padding:10px 4px 0}
+.pol .dd{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.pol .tt{font-size:17px;margin-top:2px}
+.pol .nn{font-size:14px;color:#6d5f66;margin-top:4px;white-space:pre-wrap}
+.pol.note{background:#fdf1e6}
+.pol .cnt{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.85);border-radius:20px;font-size:12px;padding:2px 8px}
+.empty{text-align:center;color:var(--soft);padding:30px 0 0;font-size:15px}
+
+/* sheet */
+.veil{position:fixed;inset:0;background:rgba(74,63,69,.28);backdrop-filter:blur(6px);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.veil.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--paper);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:26px 22px 30px;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){.veil{align-items:center}.sheet{border-radius:28px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font-size:26px;font-weight:400;margin-bottom:16px}
+label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+input:focus,textarea:focus{border-color:var(--rose)}
+textarea{min-height:90px;resize:vertical}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs div{position:relative}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:12px;display:block}
+.thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:13px;cursor:pointer}
+.pick{display:inline-block;margin-top:4px;padding:12px 16px;border-radius:14px;background:#fde8ea;color:var(--rose2);cursor:pointer;font-size:14px}
+.row{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;padding:14px;border:0;border-radius:16px;font:inherit;cursor:pointer;background:var(--ink);color:#fff}
+.btn.ghost{background:#f3e9e4;color:var(--ink)}
+.btn.del{flex:0 0 auto;background:transparent;color:#c0707e}
+.viewer img{width:100%;border-radius:14px;margin-bottom:10px;display:block}
+.viewer .nn{white-space:pre-wrap;margin:6px 0 4px;color:#6d5f66}
+.daylist .pol{transform:none;margin-bottom:12px;box-shadow:none;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;transition:transform .35s;z-index:30}
+.toast.on{transform:translateX(-50%) translateY(0)}
+footer{margin-top:70px;text-align:center}
+footer button{margin:0 10px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:600px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .s2,.s3{grid-column:span 1}
+  .stat.wide{grid-column:span 2}
+  .month{grid-template-columns:1fr}
+  .dot{width:16px;height:16px}
+  .board{columns:2 140px;column-gap:12px}
+  .pol .tt{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="cap">наш счётчик</span>
+    <button class="iconbtn" onclick="openSettings()">настройки</button>
+  </header>
+
+  <div class="hero">
+    <div class="orbs"><div class="orb a"></div><div class="orb b"></div></div>
+    <h1 class="names serif" id="names"></h1>
+    <div class="since cap" id="since"></div>
+    <div class="big" id="bigDays">0<small>дней вместе</small></div>
+    <div class="ymd serif" id="ymd"></div>
+    <div class="ticker" id="ticker"></div>
+  </div>
+
+  <section class="reveal">
+    <div class="cap">в цифрах</div>
+    <h2 class="serif">Немного статистики</h2>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="cap">впереди</div>
+    <h2 class="serif">Ближайшие даты</h2>
+    <div class="ms" id="ms"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="threadhead">
+      <div><div class="cap">нитка дней</div><h2 class="serif">Каждый наш день</h2></div>
+      <div class="legend">
+        <span style="--c:#efdcd7">день</span>
+        <span style="--c:var(--rose2)">воспоминание</span>
+        <span style="--c:var(--peach)">месяц вместе</span>
+      </div>
+    </div>
+    <div class="months" id="months"></div>
+  </section>
+
+  <section class="reveal">
+    <div class="cap">альбом</div>
+    <h2 class="serif">Воспоминания</h2>
+    <button class="add" onclick="openEditor()">＋ добавить момент</button>
+    <div class="board" id="board"></div>
+  </section>
+
+  <footer>
+    <div class="cap" style="margin-bottom:12px">всё хранится только на этом устройстве</div>
+    <button class="iconbtn" onclick="exportData()">сохранить копию</button>
+    <button class="iconbtn" onclick="document.getElementById('imp').click()">загрузить копию</button>
+    <input type="file" id="imp" accept=".json" hidden onchange="importData(this.files[0])">
+  </footer>
+</div>
+
+<div class="veil" id="veil" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- settings ---------- */
+const S = Object.assign({a:'Я',b:'Майя',start:'2025-09-05'}, JSON.parse(localStorage.getItem('us_settings')||'{}'));
+const saveS = () => localStorage.setItem('us_settings', JSON.stringify(S));
+
+/* ---------- IndexedDB ---------- */
+let db;
+const dbReady = new Promise((res,rej)=>{
+  const r = indexedDB.open('us_album',1);
+  r.onupgradeneeded = () => r.result.createObjectStore('mem',{keyPath:'id'});
+  r.onsuccess = () => { db = r.result; res(); };
+  r.onerror = () => rej(r.error);
+});
+const tx = (mode) => db.transaction('mem',mode).objectStore('mem');
+const allMem = () => new Promise(r=>{const q=tx('readonly').getAll();q.onsuccess=()=>r(q.result)});
+const putMem = m => new Promise(r=>{const q=tx('readwrite').put(m);q.onsuccess=r});
+const delMem = id => new Promise(r=>{const q=tx('readwrite').delete(id);q.onsuccess=r});
+let MEMS = [];
+
+/* ---------- date helpers ---------- */
+const DAY = 864e5;
+const parse = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const midnight = d => new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const daysBetween = (a,b) => Math.round((midnight(b)-midnight(a))/DAY);
+const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONTHS_N = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const fmt = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+const plural = (n,f) => { n=Math.abs(n)%100; const n1=n%10; if(n>10&&n<20) return f[2]; if(n1>1&&n1<5) return f[1]; if(n1==1) return f[0]; return f[2]; };
+const nf = n => n.toLocaleString('ru-RU');
+const addMonths = (d,k) => { const day=d.getDate(); const r=new Date(d.getFullYear(),d.getMonth()+k,1); const last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate(); r.setDate(Math.min(day,last)); return r; };
+function ymd(a,b){
+  let months=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();
+  if(addMonths(a,months)>midnight(b)) months--;
+  const days=daysBetween(addMonths(a,months),b);
+  return {y:Math.floor(months/12), m:months%12, d:days, total:months};
+}
+const esc = s => String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- render: hero + stats ---------- */
+function renderHero(){
+  const st=parse(S.start), now=new Date();
+  document.getElementById('names').innerHTML = `${esc(S.a)}<i>&</i>${esc(S.b)}`;
+  document.getElementById('since').textContent = 'вместе с ' + fmt(st);
+  const days=daysBetween(st,now);
+  animateNum(document.getElementById('bigDays'), days, plural(days,['день вместе','дня вместе','дней вместе']));
+  const r=ymd(st,now), parts=[];
+  if(r.y) parts.push(`${r.y} ${plural(r.y,['год','года','лет'])}`);
+  if(r.m) parts.push(`${r.m} ${plural(r.m,['месяц','месяца','месяцев'])}`);
+  if(r.d||!parts.length) parts.push(`${r.d} ${plural(r.d,['день','дня','дней'])}`);
+  document.getElementById('ymd').textContent = parts.join(', ');
+}
+let animated=false;
+function animateNum(el,to,label){
+  if(animated){el.innerHTML=nf(to)+`<small>${label}</small>`;return;}
+  animated=true; const t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/1600), e=1-Math.pow(1-p,4);
+    el.innerHTML=nf(Math.round(to*e))+`<small>${label}</small>`; if(p<1) requestAnimationFrame(f);})(t0);
+}
+function tick(){
+  const ms=Date.now()-parse(S.start).getTime();
+  const h=Math.floor(ms/36e5), mi=Math.floor(ms/6e4)%60, s=Math.floor(ms/1e3)%60;
+  document.getElementById('ticker').textContent = `${nf(h)} ч · ${String(mi).padStart(2,'0')} мин · ${String(s).padStart(2,'0')} сек`;
+}
+function seasonsTogether(st,now){
+  const set=new Set(); for(let d=new Date(st); d<=now; d=new Date(d.getTime()+20*DAY)){const m=d.getMonth(); set.add((d.getFullYear()+(m==11?1:0))+'-'+[3,3,0,0,0,1,1,1,2,2,2,3][m]); }
+  return set.size;
+}
+function renderStats(){
+  const st=parse(S.start), now=new Date(), days=daysBetween(st,now), r=ymd(st,now);
+  const photos=MEMS.reduce((a,m)=>a+(m.photos||[]).length,0);
+  const weekends=(()=>{let c=0;for(let i=0;i<=days;i++){const w=new Date(st.getTime()+i*DAY).getDay();if(w==6)c++;}return c;})();
+  const nextYear=new Date(st); nextYear.setFullYear(st.getFullYear()+r.y+1);
+  const toAnniv=daysBetween(now,nextYear);
+  const items=[
+    ['s2 rose',nf(Math.floor(days/7)),'недель'],
+    ['s2 lav',nf(r.total),plural(r.total,['месяц','месяца','месяцев'])],
+    ['s2 sage',nf(weekends),plural(weekends,['выходные','выходных','выходных'])+' вместе'],
+    ['s3 peach wide',nf(Math.floor((Date.now()-st)/6e4)),'минут рядом'],
+    ['s3 wide',nf(Math.round(days*24*60*72/1e6*10)/10)+' млн','ударов сердца (примерно)'],
+    ['s2',nf(seasonsTogether(st,now)),plural(seasonsTogether(st,now),['сезон','сезона','сезонов'])],
+    ['s2',nf(MEMS.length),plural(MEMS.length,['воспоминание','воспоминания','воспоминаний'])],
+    ['s2',nf(photos),plural(photos,['фотка','фотки','фоток'])],
+    ['s3 rose wide',Math.round(daysBetween(addMonths(st,r.y*12),now)/daysBetween(addMonths(st,r.y*12),nextYear)*100)+'%','пути до '+(r.y+1)+'-й годовщины'],
+    ['s3 lav wide',nf(toAnniv),plural(toAnniv,['день','дня','дней'])+' до годовщины'],
+  ];
+  document.getElementById('stats').innerHTML = items.map(([c,b,s])=>`<div class="stat ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+function renderMilestones(){
+  const st=parse(S.start), now=new Date(), days=daysBetween(st,now);
+  const list=[];
+  [100,200,300,365,500,600,700,800,900,1000,1500,2000,3000].forEach(n=>list.push({t:`${nf(n)} дней`,d:new Date(st.getTime()+n*DAY+3*36e5)}));
+  for(let k=1;k<=60;k++){ if(k%12==0) list.push({t:`${k/12} ${plural(k/12,['год','года','лет'])}`,d:addMonths(st,k),big:1}); else if(k%6==0||k<=12) list.push({t:k<12?`${k} ${plural(k,['месяц','месяца','месяцев'])}`:`${Math.floor(k/12)},5 года`,d:addMonths(st,k)}); }
+  list.forEach(x=>x.d=midnight(x.d)); list.sort((a,b)=>a.d-b.d);
+  const past=list.filter(x=>x.d<=now).slice(-1), fut=list.filter(x=>x.d>now).slice(0,4);
+  document.getElementById('ms').innerHTML=[...past,...fut].map(x=>{
+    const left=daysBetween(now,x.d), done=left<=0, total=daysBetween(st,x.d);
+    const pct=done?100:Math.max(2,days/total*100);
+    return `<div class="m ${done?'done':''}"><div class="t">${x.t}</div><div class="d">${done?'было '+fmt(x.d):`${fmt(x.d)} · через ${left} ${plural(left,['день','дня','дней'])}`}</div><div class="bar"><i data-w="${pct}"></i></div></div>`;
+  }).join('');
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),200));
+}
+
+/* ---------- thread of days ---------- */
+function renderThread(){
+  const st=parse(S.start), now=midnight(new Date()), byDay={};
+  MEMS.forEach(m=>(byDay[m.date]=byDay[m.date]||[]).push(m));
+  let html='', cur=new Date(st.getFullYear(),st.getMonth(),1);
+  while(cur<=now){
+    const y=cur.getFullYear(), m=cur.getMonth(), last=new Date(y,m+1,0).getDate();
+    let dots='';
+    for(let d=1; d<=last; d++){
+      const dt=new Date(y,m,d), k=iso(dt);
+      if(dt<st) continue;
+      const fut=dt>now, cls=['dot'];
+      if(fut) cls.push('future');
+      else { if(byDay[k]) cls.push('mem'); if(d==st.getDate()&&dt>st) cls.push('anniv'); if(+dt==+now) cls.push('today'); }
+      const n=daysBetween(st,dt)+1;
+      dots+=`<button class="${cls.join(' ')}" title="${fmt(dt)} · день ${n}" ${fut?'disabled':`onclick="openDay('${k}')"`}></button>`;
+    }
+    html+=`<div class="month"><div class="mn">${MONTHS_N[m]} ${y}</div><div class="dots">${dots}</div></div>`;
+    cur=new Date(y,m+1,1);
+  }
+  document.getElementById('months').innerHTML=html;
+}
+
+/* ---------- board ---------- */
+const urlCache=new Map();
+function photoURL(blob){ if(!urlCache.has(blob)) urlCache.set(blob,URL.createObjectURL(blob)); return urlCache.get(blob); }
+function polaroid(m,i){
+  const rot=((m.id.charCodeAt(m.id.length-1)%7)-3)*0.8;
+  const ph=(m.photos||[]);
+  const st=parse(S.start), n=daysBetween(st,parse(m.date))+1;
+  return `<div class="pol ${ph.length?'':'note'}" style="--rot:${rot}deg" onclick="openView('${m.id}')">
+    ${i%3==0?'<div class="tape"></div>':''}
+    ${ph.length?`<img src="${photoURL(ph[0])}" alt="" loading="lazy">`:''}
+    ${ph.length>1?`<div class="cnt">+${ph.length-1}</div>`:''}
+    <div class="cap2"><div class="dd">${fmt(parse(m.date))} · день ${n}</div>
+    ${m.title?`<div class="tt serif">${esc(m.title)}</div>`:''}
+    ${m.note&&!ph.length?`<div class="nn">${esc(m.note)}</div>`:''}</div></div>`;
+}
+function renderBoard(){
+  const s=[...MEMS].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+  document.getElementById('board').innerHTML = s.length ? s.map(polaroid).join('') : '';
+  if(!s.length) document.getElementById('board').insertAdjacentHTML('afterend','');
+  const e=document.getElementById('emptyMsg');
+  if(!s.length && !e) document.getElementById('board').insertAdjacentHTML('afterend','<div class="empty serif" id="emptyMsg">Тут пока пусто. Добавьте первую фотку, например с 5 сентября.</div>');
+  if(s.length && e) e.remove();
+}
+function renderAll(){ renderHero(); renderStats(); renderMilestones(); renderThread(); renderBoard(); }
+
+/* ---------- sheet ---------- */
+const veil=document.getElementById('veil'), sheet=document.getElementById('sheet');
+const openSheet=h=>{sheet.innerHTML=h;veil.classList.add('on');document.body.style.overflow='hidden';};
+const closeSheet=()=>{veil.classList.remove('on');document.body.style.overflow='';};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200);}
+
+let draft=null;
+function openEditor(id,date){
+  const m=id?MEMS.find(x=>x.id===id):null;
+  draft={id:m?m.id:'m'+Date.now()+Math.random().toString(36).slice(2,6), date:m?m.date:(date||iso(new Date())), title:m?m.title:'', note:m?m.note:'', photos:m?[...(m.photos||[])]:[], created:m?m.created:Date.now()};
+  openSheet(`<h3 class="serif">${m?'Изменить момент':'Новый момент'}</h3>
+    <label>дата</label><input type="date" id="fDate" value="${draft.date}" min="${S.start}" max="${iso(new Date())}">
+    <label>название</label><input id="fTitle" maxlength="80" placeholder="Например: первое свидание" value="${esc(draft.title)}">
+    <label>заметка</label><textarea id="fNote" placeholder="Что запомнилось">${esc(draft.note)}</textarea>
+    <label>фото</label><span class="pick" onclick="document.getElementById('fPh').click()">выбрать фото</span>
+    <input type="file" id="fPh" accept="image/*" multiple hidden onchange="addPhotos(this.files)">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="row">${m?`<button class="btn del" onclick="removeMem('${m.id}')">удалить</button>`:''}<button class="btn ghost" onclick="closeSheet()">отмена</button><button class="btn" id="saveBtn" onclick="saveDraft()">сохранить</button></div>`);
+  drawThumbs();
+}
+function drawThumbs(){
+  document.getElementById('thumbs').innerHTML=draft.photos.map((p,i)=>`<div><img src="${photoURL(p)}"><button onclick="draft.photos.splice(${i},1);drawThumbs()">×</button></div>`).join('');
+}
+function shrink(file,max=1600){
+  return new Promise(res=>{
+    const img=new Image(), u=URL.createObjectURL(file);
+    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement('canvas');
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
+      c.toBlob(b=>res(b),'image/jpeg',.86);};
+    img.onerror=()=>{URL.revokeObjectURL(u);res(null)};
+    img.src=u;
+  });
+}
+async function addPhotos(files){
+  const b=document.getElementById('saveBtn'); b.disabled=true; b.textContent='загружаю…';
+  for(const f of files){const s=await shrink(f); if(s) draft.photos.push(s);}
+  b.disabled=false; b.textContent='сохранить'; drawThumbs();
+}
+async function saveDraft(){
+  draft.date=document.getElementById('fDate').value||iso(new Date());
+  draft.title=document.getElementById('fTitle').value.trim();
+  draft.note=document.getElementById('fNote').value.trim();
+  if(!draft.title&&!draft.note&&!draft.photos.length){toast('Добавьте фото или пару слов');return;}
+  await putMem(draft); MEMS=await allMem(); closeSheet(); renderAll(); toast('Сохранено');
+}
+async function removeMem(id){ if(!confirm('Удалить этот момент?'))return; await delMem(id); MEMS=await allMem(); closeSheet(); renderAll(); }
+function openView(id){
+  const m=MEMS.find(x=>x.id===id), n=daysBetween(parse(S.start),parse(m.date))+1;
+  openSheet(`<div class="viewer"><div class="cap">${fmt(parse(m.date))} · день ${n}</div>
+    ${m.title?`<h3 class="serif" style="margin-top:6px">${esc(m.title)}</h3>`:'<div style="height:14px"></div>'}
+    ${m.note?`<p class="nn">${esc(m.note)}</p>`:''}
+    ${(m.photos||[]).map(p=>`<img src="${photoURL(p)}">`).join('')}
+    <div class="row"><button class="btn ghost" onclick="closeSheet()">закрыть</button><button class="btn" onclick="openEditor('${m.id}')">изменить</button></div></div>`);
+}
+function openDay(k){
+  const d=parse(k), n=daysBetween(parse(S.start),d)+1, ms=MEMS.filter(m=>m.date===k);
+  openSheet(`<div class="cap">день ${n}</div><h3 class="serif" style="margin-top:6px">${fmt(d)}</h3>
+    <div class="board daylist" style="columns:1;margin-top:0">${ms.map(polaroid).join('')||'<p class="serif" style="color:var(--soft)">В этот день ещё ничего не записано.</p>'}</div>
+    <div class="row"><button class="btn ghost" onclick="closeSheet()">закрыть</button><button class="btn" onclick="openEditor(null,'${k}')">＋ добавить</button></div>`);
+}
+function openSettings(){
+  openSheet(`<h3 class="serif">Настройки</h3>
+    <label>первое имя</label><input id="sA" value="${esc(S.a)}">
+    <label>второе имя</label><input id="sB" value="${esc(S.b)}">
+    <label>дата начала</label><input type="date" id="sStart" value="${S.start}">
+    <div class="row"><button class="btn ghost" onclick="closeSheet()">отмена</button><button class="btn" onclick="saveSettings()">сохранить</button></div>`);
+}
+function saveSettings(){
+  S.a=document.getElementById('sA').value.trim()||'Я'; S.b=document.getElementById('sB').value.trim()||'Майя';
+  S.start=document.getElementById('sStart').value||S.start; saveS(); closeSheet(); animated=true; renderAll(); toast('Готово');
+}
+
+/* ---------- backup ---------- */
+const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob);});
+async function exportData(){
+  const out={settings:S,mems:[]};
+  for(const m of MEMS) out.mems.push({...m,photos:await Promise.all((m.photos||[]).map(b64))});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));
+  a.download=`nashi-momenty-${iso(new Date())}.json`; a.click(); toast('Копия сохранена');
+}
+async function importData(file){
+  if(!file) return;
+  try{
+    const data=JSON.parse(await file.text());
+    if(data.settings){Object.assign(S,data.settings);saveS();}
+    for(const m of data.mems||[]) await putMem({...m,photos:await Promise.all((m.photos||[]).map(u=>fetch(u).then(r=>r.blob())))});
+    MEMS=await allMem(); renderAll(); toast('Загружено');
+  }catch(e){toast('Не получилось прочитать файл');}
+}
+
+/* ---------- boot ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+dbReady.then(allMem).then(m=>{MEMS=m;renderAll();}).catch(()=>{renderAll();toast('Фото не сохранятся в этом режиме браузера');});
+tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
