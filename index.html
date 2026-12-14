@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='38' cy='50' r='26' fill='%23f2b8c0'/><circle cx='62' cy='50' r='26' fill='%23c9c2ea' fill-opacity='.8'/></svg>">
 <style>
 :root{
-  --bg:#fbf4ef; --paper:#fffaf6; --ink:#4a3f45; --soft:#9a8a92; --line:#ecdfd8;
+  --bg:#fbf4ef; --paper:#fffaf6; --ink:#4a3f45; --soft:#857680; --line:#ecdfd8;
   --rose:#f2b8c0; --rose2:#e8909d; --lav:#c9c2ea; --sage:#c4d8c4; --peach:#f6d3b8;
   --r:22px;
 }
@@ -25,11 +25,11 @@ body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;
 .wrap{max-width:820px;margin:0 auto;padding:28px 20px 120px}
 .cap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
 header{display:flex;justify-content:space-between;align-items:center}
-.iconbtn{border:0;background:transparent;color:var(--soft);font-size:13px;cursor:pointer;padding:8px 0;letter-spacing:.12em;text-transform:uppercase}
+.iconbtn{border:0;background:transparent;color:var(--soft);font-size:11px;cursor:pointer;padding:8px 0;letter-spacing:.12em;text-transform:uppercase}
 .iconbtn:hover{color:var(--ink)}
 
 /* hero */
-.hero{text-align:center;padding:56px 0 30px}
+.hero{text-align:center;padding:56px 0 0}
 .orbs{position:relative;width:180px;height:120px;margin:0 auto 26px}
 .orb{position:absolute;top:10px;width:100px;height:100px;border-radius:50%;mix-blend-mode:multiply;filter:blur(.3px)}
 .orb.a{left:10px;background:radial-gradient(circle at 35% 35%,#fbd5da,var(--rose));animation:orbA 6s ease-in-out infinite}
@@ -276,12 +276,12 @@ function renderStats(){
   const items=[
     ['s2 rose',nf(Math.floor(days/7)),'недель'],
     ['s2 lav',nf(r.total),plural(r.total,['месяц','месяца','месяцев'])],
-    ['s2 sage',nf(weekends),plural(weekends,['выходные','выходных','выходных'])+' вместе'],
+    ['s2 sage wide',nf(weekends),plural(weekends,['выходные','выходных','выходных'])+' вместе'],
     ['s3 peach wide',nf(Math.floor((Date.now()-st)/6e4)),'минут рядом'],
     ['s3 wide',nf(Math.round(days*24*60*72/1e6*10)/10)+' млн','ударов сердца (примерно)'],
     ['s2',nf(seasonsTogether(st,now)),plural(seasonsTogether(st,now),['сезон','сезона','сезонов'])],
     ['s2',nf(MEMS.length),plural(MEMS.length,['воспоминание','воспоминания','воспоминаний'])],
-    ['s2',nf(photos),plural(photos,['фотка','фотки','фоток'])],
+    ['s2 wide',nf(photos),plural(photos,['фотка','фотки','фоток'])],
     ['s3 rose wide',Math.round(daysBetween(addMonths(st,r.y*12),now)/daysBetween(addMonths(st,r.y*12),nextYear)*100)+'%','пути до '+(r.y+1)+'-й годовщины'],
     ['s3 lav wide',nf(toAnniv),plural(toAnniv,['день','дня','дней'])+' до годовщины'],
   ];
