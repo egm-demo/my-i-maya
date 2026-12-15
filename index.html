@@ -449,7 +449,7 @@ const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result
 async function exportData(){
   const out={settings:S,mems:[]};
   toast('Собираю копию…');
-  for(const m of MEMS) out.mems.push({...m,photos:await Promise.all((m.photos||[]).map(x=>fetch(photoURL(x)).then(r=>r.blob()).then(b64)))});
+  for(const m of MEMS) out.mems.push({...m,photos:await Promise.all((m.photos||[]).map(x=>fetch(photoURL(x),{cache:'reload'}).then(r=>r.blob()).then(b64)))});
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:'application/json'}));
   a.download=`nashi-momenty-${iso(new Date())}.json`; a.click(); toast('Копия сохранена');
 }
