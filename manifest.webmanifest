@@ -1,1 +1,1 @@
-{"name":"Мы","short_name":"Мы","start_url":"./","display":"standalone","background_color":"#fbf4ef","theme_color":"#fbf4ef","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"}]}
+{"name":"Мы","short_name":"Мы","start_url":"./","display":"standalone","background_color": "#4e4e4e","theme_color": "#4e4e4e","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"}]}
