@@ -363,6 +363,18 @@ body.editing .ph-card:hover>img{transform:none}
 .edtag{position:absolute;left:-2px;top:-25px;background:#fffa00;color:#2a2a2a;font-weight:600;font-size:11px;line-height:1;padding:6px 8px;border-radius:8px;white-space:nowrap}
 .edh::before{content:"";position:absolute;inset:-12px}
 .edh{position:absolute;width:28px;height:28px;border-radius:50%;background:#fffa00;border:4px solid #2a2a2a;pointer-events:auto;cursor:nwse-resize;touch-action:none}
+.icopen{margin-top:-6px}
+#icoBox{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:flex-end;justify-content:center}
+#icoBox[hidden]{display:none}
+#icoBox .ib{background:var(--sheet);border:1px solid var(--line);color:var(--ink);width:100%;max-width:460px;border-radius:30px 30px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));max-height:94dvh;overflow:auto}
+#icoBox h3{margin:0;font-size:20px}
+#icoBox p{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--soft)}
+#icoBox .icv{position:relative;width:min(72vw,280px);aspect-ratio:1;margin:18px auto 10px;border-radius:22%;overflow:hidden;touch-action:none;background:#111;cursor:grab}
+#icoBox canvas{width:100%;height:100%;display:block}
+#icoBox input[type=range]{width:100%;margin:6px 0 4px;accent-color:var(--acc)}
+#icoBox .row{display:flex;gap:8px;margin-top:14px}
+#icoBox ol{margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.55}
+#icoBox a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .edopen{width:100%;margin:2px 0 14px}
 .edbar{bottom:calc(14px + env(safe-area-inset-bottom))}
 .edbar button{min-height:42px}
@@ -853,6 +865,71 @@ function closeSheet(){
   if(wide()&&$('dayPanel'))mountEditor($('dayPanel'),SEL);
   else if($('homeEd'))mountEditor($('homeEd'),todayIso());
 }
+/* своя иконка: картинка с телефона -> профиль WebClip. Данные альбома не трогаются, всё лежит на сервере */
+const ICO={img:null,z:1,x:0,y:0};
+function icoBoxEl(){let b=$('icoBox'); if(!b){b=document.createElement('div');b.id='icoBox';b.hidden=true;document.body.appendChild(b);} return b;}
+function icoClose(){const b=$('icoBox'); if(b){b.hidden=true;b.innerHTML='';} ICO.img=null;}
+function icoStart(){
+  if(!KEY){toast(T('invite'));return;}
+  const f=document.createElement('input'); f.type='file'; f.accept='image/*';
+  f.onchange=()=>{const file=f.files&&f.files[0]; if(!file)return; const u=URL.createObjectURL(file); const im=new Image();
+    im.onload=()=>{ICO.img=im;ICO.z=1;ICO.x=0;ICO.y=0;icoCrop();};
+    im.onerror=()=>toast('Не получилось открыть эту картинку'); im.src=u;};
+  f.click();
+}
+function icoCrop(){
+  const b=icoBoxEl(); b.hidden=false;
+  b.innerHTML=`<div class="ib"><div class="shtop"><h3>Иконка</h3><button class="x2" onclick="icoClose()" aria-label="Закрыть">×</button></div>
+   <p>Двигай картинку пальцем, ползунком – приближение. Углы айфон скруглит сам.</p>
+   <div class="icv" id="icoV"><canvas id="icoC" width="560" height="560"></canvas></div>
+   <input type="range" id="icoZ" min="1" max="4" step="0.01" value="${ICO.z}" aria-label="Приближение">
+   <label for="icoL">Подпись под иконкой</label><input id="icoL" maxlength="12" value="${esc((CFG.icoL)||'Мы')}">
+   <div class="row"><button class="btn" onclick="icoStart()">Другое фото</button><button class="btn acc" id="icoGo" onclick="icoMake()">Дальше</button></div></div>`;
+  const v=$('icoV'); let p=null;
+  v.addEventListener('pointerdown',e=>{p={x:e.clientX,y:e.clientY,ox:ICO.x,oy:ICO.y};v.setPointerCapture(e.pointerId);});
+  v.addEventListener('pointermove',e=>{if(!p)return; const k=560/v.clientWidth; ICO.x=p.ox+(e.clientX-p.x)*k; ICO.y=p.oy+(e.clientY-p.y)*k; icoDraw($('icoC'));});
+  const up=()=>{p=null;}; v.addEventListener('pointerup',up); v.addEventListener('pointercancel',up);
+  $('icoZ').oninput=e=>{ICO.z=+e.target.value; icoDraw($('icoC'));};
+  icoDraw($('icoC'));
+}
+function icoDraw(cv){
+  const im=ICO.img, S=cv.width, g=cv.getContext('2d'); if(!im)return;
+  const base=Math.max(S/im.naturalWidth,S/im.naturalHeight), sc=base*ICO.z, w=im.naturalWidth*sc, h=im.naturalHeight*sc;
+  const mx=(w-S)/2, my=(h-S)/2, k=S/560; ICO.x=Math.max(-mx/k,Math.min(mx/k,ICO.x)); ICO.y=Math.max(-my/k,Math.min(my/k,ICO.y));
+  g.fillStyle='#000'; g.fillRect(0,0,S,S); g.imageSmoothingQuality='high';
+  g.drawImage(im,(S-w)/2+ICO.x*k,(S-h)/2+ICO.y*k,w,h);
+}
+async function icoSafe(){ /* перед сменой иконки всё, что вбито на этом телефоне, уезжает на сервер */
+  if(ED&&ED.dirty)flushNote(); await saveChain;
+  const r=await fetch(API+'?a=list&k='+encodeURIComponent(KEY),{cache:'no-store'}); const j=await r.json(); if(j.error)throw new Error(j.error);
+  const sc=(j.config&&typeof j.config==='object'&&!Array.isArray(j.config))?j.config:null;
+  if(!sc||(CFG.ts||0)>(sc.ts||0)) await pushCfg(sc?JSON.stringify(mig(Object.assign(clone(DEF_CFG),sc),sc)):null);
+  const ss=j.settings||{}; if(ss.a!==S.a||ss.b!==S.b||ss.start!==S.start){ if(!ss.start) await api('settings',{na:S.a,nb:S.b,start:S.start}); }
+}
+async function icoMake(){
+  const go=$('icoGo'); go.disabled=true; go.textContent='Секунду…';
+  const lbl=($('icoL').value||'').trim()||'Мы';
+  try{
+    await icoSafe();
+    const cv=document.createElement('canvas'); cv.width=cv.height=400; icoDraw(cv);
+    const j=await api('icon',{png:cv.toDataURL('image/png')});
+    const url=API+'?a=prof&k='+encodeURIComponent(KEY)+'&i='+j.id+'&l='+encodeURIComponent(lbl);
+    if(lbl!==(CFG.icoL||'Мы')){ const base=JSON.stringify(CFG); CFG.icoL=lbl; pushCfg(base).catch(()=>{}); }
+    icoDone(url, cv.toDataURL('image/png'));
+  }catch(e){ go.disabled=false; go.textContent='Дальше'; toast('Нет связи – попробуй ещё раз. Ничего не потерялось'); }
+}
+function icoDone(url,prev){
+  const b=icoBoxEl();
+  b.innerHTML=`<div class="ib"><div class="shtop"><h3>Почти готово</h3><button class="x2" onclick="icoClose()" aria-label="Закрыть">×</button></div>
+   <div class="icv" style="width:120px;cursor:default"><img src="${prev}" alt="" style="width:100%;height:100%;display:block"></div>
+   <p>Все записи, фото и настройки уже на сервере – после смены иконки всё будет на месте.</p>
+   <ol><li>Нажми «Установить иконку» – откроется Safari, нажми «Разрешить».</li>
+   <li>Открой Настройки, сверху будет «Профиль загружен» – нажми «Установить».</li>
+   <li>Старая иконка заменится новой. Если появились две – старую зажми и удали, данные не пропадут.</li></ol>
+   <div class="row"><a class="btn acc" href="${esc(url)}" target="_blank" rel="noopener">Установить иконку</a></div>
+   <div class="row"><button class="btn" id="icoCp">Скопировать ссылку для Safari</button></div></div>`;
+  $('icoCp').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Скопировал. Вставь в Safari');}catch(e){prompt('Скопируй ссылку и открой в Safari',url);}};
+}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
 let ADM=null, ATAB='look';
 function openAdmin(){
@@ -895,6 +972,7 @@ function drawAdmin(){
   }
   openSheet(`<div class="shtop"><h3>Настройки</h3><button class="x2" onclick="closeSheet()">×</button></div>
     <button class="btn acc edopen" onclick="edStart()">Открыть редактор страницы</button>
+    <button class="btn edopen icopen" onclick="icoStart()">Своя иконка на экран телефона</button>
     <div class="tabs">${tabs.map(([k,l])=>`<button class="${ATAB===k?'on':''}" onclick="ATAB='${k}';ADM.sc=0;drawAdmin()">${l}</button>`).join('')}</div>
     <div>${body}</div>
     <div class="row admfoot"><button class="btn ghost" onclick="closeSheet()">отмена</button><button class="btn acc" onclick="saveAdmin()">сохранить</button></div>`,'wide');
