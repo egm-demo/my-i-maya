@@ -327,25 +327,42 @@ button,a,.mt,.fc,.cell{touch-action:manipulation}
 .xb{width:260px;padding:20px 22px;font-size:16px}
 body:not(.editing) .ed-hid{display:none!important}
 body.editing .ed-hid{opacity:.28!important}
-body.editing [data-e]{cursor:move;-webkit-user-select:none;user-select:none}
+body.editing [data-e]{cursor:pointer;-webkit-user-select:none;user-select:none}
 body.editing [data-e]:hover{outline:1px dashed rgba(255,250,0,.75);outline-offset:2px}
 body.editing [contenteditable=true]{cursor:text;-webkit-user-select:text;user-select:text;outline:2px solid #fffa00!important}
-body.editing .ed-on{touch-action:none}
+body.editing .ed-on{touch-action:none;cursor:move}
 body.editing .ph-card:hover,body.editing .stat:hover{transform:none}
 body.editing .ph-card:hover>img{transform:none}
 @media(min-width:900px){body.editing{padding-right:330px;padding-bottom:90px}}
 @media(max-width:899px){body.editing{padding-bottom:50vh}}
 .edui{font:13px/1.35 -apple-system,"SF Pro Text","Helvetica Neue","Segoe UI",Arial,sans-serif;color:#fff;letter-spacing:0;text-transform:none}
-.edbar{position:fixed;z-index:130;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:6px;align-items:center;padding:7px;border-radius:999px;background:rgba(18,18,18,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 12px 40px rgba(0,0,0,.4);max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none}
+.edbar{position:fixed;z-index:130;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;padding:10px;border-radius:22px;background:rgba(18,18,18,.94);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.edbar .edrow{display:flex;gap:6px;align-items:center}
+.edbar .edrow button{flex:1;padding:12px 8px;font-size:14px}
+.edbar .edrow .acc{flex:1.25}
+.edbar .edtip{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:2px 4px 10px;font-size:13px;line-height:1.3;opacity:.92;min-height:20px}
+.edbar .edtip span{flex:1}
+.edbar .edtip button{padding:6px 11px;font-size:12px;flex:none;background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.edcoach{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 12px 10px;margin-bottom:10px;font-size:13px;line-height:1.45}
+.edcoach ol{margin:6px 0 10px;padding-left:20px}.edcoach li{padding-left:2px;margin:2px 0}.edcoach b{font-size:14px}
+.edcoach button{width:100%;padding:10px;background:#fffa00!important;color:#2a2a2a!important;font-weight:600}
+.edins details{margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+.edins summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none}.edins summary::-webkit-details-marker{display:none}
+.edins summary::after{content:" ›";opacity:.6}.edins details[open] summary::after{content:" ‹"}
+.edins .edstep{display:flex;gap:8px;align-items:center}.edins .edstep button{min-width:52px;font-size:15px;padding:9px 12px}.edins .edstep span{min-width:48px;text-align:center}
+.edins .edquit{margin-top:18px;width:100%;background:rgba(255,59,48,.16)!important;color:#ff6b61!important;padding:11px!important}
 .edbar::-webkit-scrollbar{display:none}
 .edbar b{padding:0 8px 0 10px;white-space:nowrap}
 .edbar button{border:0;border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.11);color:#fff;font:inherit;cursor:pointer;white-space:nowrap}
 .edbar button:disabled{opacity:.35}
 .edbar .acc{background:#fffa00;color:#2a2a2a;font-weight:600}
 .edins{position:fixed;z-index:129;right:14px;top:14px;bottom:80px;width:300px;overflow:auto;padding:16px 16px 20px;border-radius:22px;background:rgba(18,18,18,.9);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-@media(max-width:899px){.edins{left:6px;right:6px;top:auto;bottom:74px;width:auto;max-height:40vh;border-radius:20px}.edbar .lg{display:none}.edbar b{display:none}}
+@media(max-width:899px){.edins{left:8px;right:8px;top:auto;bottom:calc(122px + env(safe-area-inset-bottom));width:auto;max-height:44vh;border-radius:20px}}
+@media(min-width:900px){.edins{bottom:130px}}
 @media(min-width:900px){.edbar .sm{display:none}}
-.edins label{display:block;margin:14px 0 7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;font-weight:500}
+.edins label{display:block;margin:14px 0 7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;font-weight:600}
+.edask .edquit{background:rgba(255,59,48,.16)!important;color:#ff6b61!important}
+.edrow button:disabled{opacity:.45}
 .edins .eo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .edins button{border:0;border-radius:10px;padding:7px 10px;background:rgba(255,255,255,.1);color:#fff;font:inherit;cursor:pointer}
 .edins button.on{background:#fffa00;color:#2a2a2a}
@@ -406,8 +423,8 @@ body.editing [contenteditable=true]{-webkit-user-select:text!important;user-sele
 <div class="edbar edui" id="edBar" hidden></div>
 <div class="edins edui" id="edIns" hidden></div>
 <button class="eddone edui" id="edDone" hidden onclick="edDoneTap()">Готово</button>
-<div class="edask edui" id="edAsk" hidden><div class="edaskb"><b>Сохранить изменения?</b><div class="edhint">Их увидите вы оба</div>
-<button class="acc" onclick="edEnd(true)">Сохранить и выйти</button><button onclick="edEnd(false)">Выйти без сохранения</button><button onclick="$('edAsk').hidden=true">Остаться в редакторе</button></div></div>
+<div class="edask edui" id="edAsk" hidden><div class="edaskb"><b>Сохранить изменения?</b><div class="edhint">Изменения увидите вы оба</div>
+<button class="acc" onclick="edEnd(true)">Сохранить и выйти</button><button onclick="$('edAsk').hidden=true">Остаться в редакторе</button><button class="edquit" onclick="edEnd(false)">Выйти без сохранения</button></div></div>
 <input type="file" id="fileVis" accept="image/*,video/*" multiple hidden>
 <input type="file" id="fileAud" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg" multiple hidden>
 <script>
@@ -923,12 +940,12 @@ function icoDone(url,prev){
   b.innerHTML=`<div class="ib"><div class="shtop"><h3>Почти готово</h3><button class="x2" onclick="icoClose()" aria-label="Закрыть">×</button></div>
    <div class="icv" style="width:120px;cursor:default"><img src="${prev}" alt="" style="width:100%;height:100%;display:block"></div>
    <p>Все записи, фото и настройки уже на сервере – после смены иконки всё будет на месте.</p>
-   <ol><li>Нажми «Установить иконку» – откроется Safari, нажми «Разрешить».</li>
+   <ol><li>Нажми «Скопировать ссылку».</li>
+   <li>Открой Safari, вставь ссылку в адресную строку и перейди. Нажми «Разрешить».</li>
    <li>Открой Настройки, сверху будет «Профиль загружен» – нажми «Установить».</li>
-   <li>Старая иконка заменится новой. Если появились две – старую зажми и удали, данные не пропадут.</li></ol>
-   <div class="row"><a class="btn acc" href="${esc(url)}" target="_blank" rel="noopener">Установить иконку</a></div>
-   <div class="row"><button class="btn" id="icoCp">Скопировать ссылку для Safari</button></div></div>`;
-  $('icoCp').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Скопировал. Вставь в Safari');}catch(e){prompt('Скопируй ссылку и открой в Safari',url);}};
+   <li>Если появились две иконки – старую зажми и удали, данные не пропадут.</li></ol>
+   <div class="row"><button class="btn acc" id="icoCp">Скопировать ссылку</button></div></div>`;
+  $('icoCp').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('icoCp').textContent='Скопировано ✓';toast('Теперь вставь в Safari');}catch(e){prompt('Скопируй ссылку и открой в Safari',url);}};
 }
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
 let ADM=null, ATAB='look';
@@ -1075,17 +1092,16 @@ function edStart(){
   if(!ADM)return; ADM=null; closeSheet();
   CFG.ed=CFG.ed||{}; CFG.edx=CFG.edx||[]; CFG.pal=CFG.pal||{};
   CFG.tx=CFG.tx||{}; CFG.texts=CFG.texts||{};
-  EDM={orig:edSnap(),und:[],sel:null,lg:null,lt:0,mode:'t'}; document.body.classList.add('edtext');
-  document.body.classList.add('editing'); $('edBar').hidden=false; $('edIns').hidden=false;
-  buildPage(); edBar(); edIns(); $('edIns').hidden=true; edLoop();
-  toast('Нажми на любой текст – и пиши. В конце – «Готово»');
+  EDM={orig:edSnap(),und:[],sel:null,lg:null,lt:0,page:0,hint:'',cur:null,drag:0};
+  document.body.classList.add('editing'); $('edBar').hidden=false;
+  buildPage(); edBar(); edIns(); edLoop();
 }
 function edEnd(save){
   if(!EDM)return;
   edBlur();
   if(!save){ Object.assign(CFG,JSON.parse(EDM.orig)); document.querySelectorAll('[data-txo]').forEach(e=>{ if(e.children.length)e.innerHTML=e.dataset.txo; else e.textContent=e.dataset.txo; delete e.dataset.txo; }); }
   const ch=edSnap()!==EDM.orig, base=EDM.orig;
-  EDM=null; document.body.classList.remove('editing','edtext'); $('edDone').hidden=true; $('edAsk').hidden=true; $('edBar').hidden=true; $('edIns').hidden=true; $('edSel').style.display='none';
+  EDM=null; document.body.style.paddingBottom=''; $('edIns').style.bottom=''; document.body.classList.remove('editing','edtext'); $('edDone').hidden=true; $('edAsk').hidden=true; $('edBar').hidden=true; $('edIns').hidden=true; $('edSel').style.display='none';
   document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   applyCfg(CFG); buildPage();
   if(save&&ch){ localStorage.setItem('us_cfg',JSON.stringify(CFG));
@@ -1093,24 +1109,31 @@ function edEnd(save){
     pushCfg(base).then(()=>toast('Сохранено для обоих')).catch(()=>toast('Сохранилось только тут, нет связи')); }
   else toast(save?'Ничего не менялось':'Правки отменены');
 }
+const ED_HINT='Нажми на текст – и пиши. Нажми на блок – цвет и размер';
+function edHint(t){ if(!EDM)return; EDM.hint=t||''; const h=$('edHintT'); if(h)h.textContent=EDM.hint||ED_HINT; const b=$('edHintB'); if(b)b.hidden=!!EDM.sel||!(EDM.cur&&EDM.cur.closest('[data-e]')); }
 function edBar(){
   if(!EDM)return;
-  const tabs=Object.keys(SECTIONS);
-  $('edBar').innerHTML=`<b>Редактор</b><select onchange="edGo(this.value)" style="border:0;border-radius:999px;padding:9px 10px;background:rgba(255,255,255,.11);color:#fff;font:inherit">${tabs.map(k=>`<option value="${k}" ${k===TAB?'selected':''} style="color:#000">${SECTIONS[k]}</option>`).join('')}</select>
-  <button class="${EDM.mode==='t'?'on':''}" onclick="edMode('t')">✎ Текст</button><button class="${EDM.mode==='b'?'on':''}" onclick="edMode('b')">⤧ Блоки</button>
-  <button onclick="edUndo()" ${EDM.und.length?'':'disabled'} aria-label="Отменить">↶</button><button onclick="edQuit()" aria-label="Выйти">✕</button><button class="acc" onclick="edDoneTap()">Готово</button>`;
+  const coach=!localStorage.getItem('us_edtip2');
+  $('edBar').innerHTML=(coach?`<div class="edcoach"><b>Как тут всё работает</b><ol><li><b>Текст</b> – нажми на любую надпись и пиши.</li><li><b>Блок</b> – нажми рядом с текстом: цвет, размер, скрыть. Выбранный блок можно тащить пальцем.</li><li><b>Другой раздел</b> – вкладки сверху, как обычно.</li><li><b>Готово</b> – сохранить для вас обоих и выйти.</li></ol><button onclick="localStorage.setItem('us_edtip2',1);edBar()">Понятно</button></div>`:'')+
+  (coach?'':`<div class="edtip"><span id="edHintT">${esc(EDM.hint||ED_HINT)}</span><button id="edHintB" hidden onclick="edStyleCur()">Оформить</button></div>`)+`
+  <div class="edrow"><button onclick="edUndo()" ${EDM.und.length?'':'disabled'}>↶ Отменить</button><button class="${EDM.page?'on':''}" onclick="edPage()">Вся страница</button><button class="acc" onclick="edDoneTap()">Готово</button></div>`;
+  edHint(EDM.hint); edFit();
 }
+function edFit(){ const b=$('edBar'), i=$('edIns'); if(!b||b.hidden)return; const h=b.getBoundingClientRect().height;
+  if(innerWidth<900) i.style.bottom=(h+16)+'px'; document.body.style.paddingBottom=(h+(i.hidden?24:Math.min(innerHeight*.44,i.offsetHeight)+30))+'px'; }
 function edBlur(){const a=document.activeElement; if(a&&a.isContentEditable)a.blur();}
-function edMode(m){ if(!EDM)return; edBlur(); EDM.mode=m; document.body.classList.toggle('edtext',m==='t'); edSel(null); $('edIns').hidden=m==='t'; edBar(); toast(m==='t'?'Нажми на любой текст – и пиши':'Нажми на блок – выбрать, тащи пальцем'); }
-function edQuit(){ edBlur(); if(edSnap()===EDM.orig){edEnd(false);return;} $('edAsk').hidden=false; }
+function edMode(){}
+function edPage(){ if(!EDM)return; edBlur(); const on=!EDM.page; edSel(null); EDM.page=on?1:0; edIns(); edBar(); }
+function edStyleCur(){ const b=EDM&&EDM.cur&&EDM.cur.closest('[data-e]'); edBlur(); if(b)setTimeout(()=>edSel(b.dataset.e),30); }
+function edQuit(){ edBlur(); if(!EDM)return; if(edSnap()===EDM.orig){edEnd(false);return;} $('edAsk').hidden=false; }
 function edDoneTap(){ edBlur(); setTimeout(()=>edEnd(true),30); }
-function edGo(k){ if(!SECTIONS[k])return; TAB=k; localStorage.setItem('us_tab',k); EDM.sel=null; buildPage(); edIns(); scrollTo({top:0}); }
+function edGo(k){ if(!SECTIONS[k])return; TAB=k; localStorage.setItem('us_tab',k); EDM.sel=null; EDM.page=0; buildPage(); edIns(); scrollTo({top:0}); }
 function edEl(){return EDM&&EDM.sel?document.querySelector(`[data-e="${CSS.escape(EDM.sel)}"]`):null;}
 function edO(k){CFG.ed=CFG.ed||{}; return CFG.ed[k]||(CFG.ed[k]={});}
 function edClean(k){const o=CFG.ed[k]; if(!o)return; ['d','m'].forEach(L=>{if(o[L]&&!Object.values(o[L]).some(v=>v))delete o[L];}); for(const p in o) if(o[p]===''||o[p]==null||o[p]===0&&p!=='r')delete o[p]; if(!Object.keys(o).length)delete CFG.ed[k];}
 function edSel(k){
   document.querySelectorAll('.ed-on').forEach(e=>e.classList.remove('ed-on'));
-  EDM.sel=k; const el=edEl(); if(el)el.classList.add('ed-on'); edIns(); edBox();
+  EDM.sel=k; if(k){EDM.page=0;} const el=edEl(); if(el)el.classList.add('ed-on'); edIns(); edBox(); if(EDM&&k&&el)setTimeout(()=>{ if(innerWidth>=900)return; edFit(); const r=el.getBoundingClientRect(), top=$('edIns').getBoundingClientRect().top; if(r.top<70||r.top>top-60)scrollBy({top:r.top-90,behavior:'smooth'}); },60); if(EDM){edHint(k&&el?'Выбран «'+(el.dataset.el||'блок')+'». Тащи пальцем – подвинуть':''); edBar();}
 }
 function edBox(){
   const b=$('edSel'), el=edEl();
@@ -1126,8 +1149,9 @@ function swatches(set,cur,none){return `<div class="eo">${none?`<button class="s
 function rng(lab,val,min,max,fn,unit){return `<label>${lab}</label><div class="rv"><input type="range" min="${min}" max="${max}" value="${val}" oninput="${fn}(+this.value);this.nextElementSibling.textContent=this.value+'${unit}'"><span>${val}${unit}</span></div>`;}
 function edIns(){
   if(!EDM)return; const box=$('edIns'), el=edEl();
-  if(!el){ EDM.sel=null; const P=CFG.pal||{}, t=THEMES[CFG.theme]||THEMES.grafit;
-    box.innerHTML=`<div class="edhd"><b>Вся страница</b></div><div class="edhint">${wide()?'Клик – выбрать блок, тащи мышкой. Клик по выбранной надписи – править текст. Жёлтый кружок – размер.':'Нажми – выбрать. Нажми ещё раз на надпись – правишь текст прямо тут. Тащи пальцем – двигать, жёлтый кружок – размер.'}</div>
+  box.hidden=!(el||EDM.page);
+  if(!el){ EDM.sel=null; if(!EDM.page){box.innerHTML='';return;} const P=CFG.pal||{}, t=THEMES[CFG.theme]||THEMES.grafit;
+    box.innerHTML=`<div class="edhd"><b>Вся страница</b><button onclick="edPage()" aria-label="Закрыть">×</button></div>
     <label>тема</label><select onchange="edSet('theme',this.value)">${Object.entries(THEMES).map(([k,v])=>`<option value="${k}" ${k===CFG.theme?'selected':''}>${v.n}</option>`).join('')}</select>
     <label>акцент</label>${swatches('edAcc',CFG.accent||t.acc,1)}
     <label>фон страницы</label>${swatches('edPal_bg',P.bg||'',1)}
@@ -1139,13 +1163,20 @@ function edIns(){
     <label>шрифт текста</label><select onchange="edSet('bf',this.value)">${Object.keys(FONTS).map(k=>`<option value="${k}" ${k===CFG.bf?'selected':''}>${{serif:'с засечками',sans:'гротеск',rounded:'округлый',mono:'моноширинный'}[k]||k}</option>`).join('')}</select>
     ${rng('скругление углов',CFG.radius,0,40,'edRad','px')}
     <label>добавить</label><div class="eo"><button onclick="edAdd('t')">+ текст</button><button onclick="edAdd('b')">+ блок с текстом</button></div>
-    <label>сброс</label><div class="eo"><button onclick="edResetTab()">вернуть раздел «${SECTIONS[TAB]}»</button><button onclick="edResetAll()">вернуть всё</button></div>`;
+    <label>сброс</label><div class="eo"><button onclick="edResetTab()">вернуть раздел «${SECTIONS[TAB]}»</button><button onclick="edResetAll()">вернуть всё</button></div>
+    <button class="edquit" onclick="edQuit()">Выйти без сохранения</button>`;
     return; }
   const k=EDM.sel, o=(CFG.ed||{})[k]||{}, L=o[edLay()]||{}, isX=k.startsWith('x:'), tx=!!el.dataset.tx;
   const txt=isX?((CFG.edx.find(x=>'x:'+x.id===k)||{}).t||''):(o.txt!=null?o.txt:el.textContent);
-  box.innerHTML=`<div class="edhd"><b>${esc(el.dataset.el||'')}</b><button onclick="edSel(null)">×</button></div>
+  const tEl=edTxtEl(el), fs=o.fs||100;
+  box.innerHTML=`<div class="edhd"><b>${esc(el.dataset.el||'')}</b><button onclick="edSel(null)" aria-label="Закрыть">×</button></div>
+   ${tEl?`<div class="eo" style="margin-top:12px"><button class="on" onclick="edTxtGo()">✎ Изменить текст</button></div>`:''}
+   <label>размер текста</label><div class="edstep"><button onclick="edFsStep(-10)" aria-label="Меньше">A−</button><span>${fs}%</span><button onclick="edFsStep(10)" aria-label="Больше">A+</button></div>
+   <label>цвет текста</label>${swatches('edC',o.c||'',1)}
+   <label>фон</label>${swatches('edBg',o.bg||'',1)}
+   <div class="eo" style="margin-top:16px"><button class="${o.hid?'on':''}" onclick="edHide()">${o.hid?'показать':'скрыть'}</button><button onclick="edResetEl()">вернуть как было</button>${isX?`<button onclick="edDel()" style="background:#ff3b30">удалить</button>`:''}</div>
+   <details><summary>Ещё: размер блока, положение, прозрачность</summary>
    ${tx?`<label>текст</label><textarea rows="3" oninput="edTxt(this.value)">${esc(txt)}</textarea>`:''}
-   ${tx?`<div class="eo" style="margin-top:10px"><button class="on" onclick="edInline(edEl())">✎ править текст прямо на странице</button></div>`:''}
    ${rng('ширина',Math.round(L.w||el.getBoundingClientRect().width),60,Math.max(400,Math.round(innerWidth)),'edWv','px')}
    ${rng('высота',Math.round(L.h||el.getBoundingClientRect().height),24,Math.max(900,Math.round(innerHeight)),'edHv','px')}
    ${rng('размер текста',o.fs||100,40,300,'edFs','%')}
@@ -1156,10 +1187,12 @@ function edIns(){
    <label>начертание и выравнивание</label><div class="eo">${[['300','тонкий'],['400','обычный'],['600','жирный']].map(([v,l])=>`<button class="${o.fw===v?'on':''}" onclick="edP('fw','${v}')">${l}</button>`).join('')}${[['left','←'],['center','↔'],['right','→']].map(([v,l])=>`<button class="${o.al===v?'on':''}" onclick="edP('al','${v}')">${l}</button>`).join('')}</div>
    <label>слой</label><div class="eo"><button onclick="edZ(1)">выше</button><button onclick="edZ(-1)">ниже</button></div>
    <label>положение (${wide()?'компьютер':'телефон'})</label><div class="eo"><button onclick="edNudge(0,-4)">↑</button><button onclick="edNudge(0,4)">↓</button><button onclick="edNudge(-4,0)">←</button><button onclick="edNudge(4,0)">→</button><button onclick="edPos()">на место</button><button onclick="edSize()">исходный размер</button></div>
-   <div class="eo" style="margin-top:16px"><button class="${o.hid?'on':''}" onclick="edHide()">${o.hid?'показать':'скрыть'}</button><button onclick="edResetEl()">сбросить элемент</button>${isX?`<button onclick="edDel()" style="background:#ff3b30">удалить</button>`:''}</div>
-   <div class="edhint" style="margin-top:12px">Положение и размер для компьютера и телефона хранятся отдельно, цвета и тексты общие.</div>`;
+   <div class="edhint" style="margin-top:12px">Положение и размер для компьютера и телефона хранятся отдельно, цвета и тексты общие.</div></details>`;
 }
 function edRe(){ edApply(); edBar(); }
+function edTxtEl(el){ if(!el)return null; if(el.dataset.tx&&!el.children.length)return el; const t=txTarget(el); if(t)return t; return [...el.querySelectorAll('*')].find(x=>txTarget(x)===x)||null; }
+function edTxtGo(){ const t=edTxtEl(edEl()); if(t){ edSel(null); txEdit(t); } }
+function edFsStep(d){ const k=EDM.sel; if(!k)return; const v=Math.max(40,Math.min(300,((edO(k).fs)||100)+d)); edFs(v); edIns(); }
 function edWv(v){const k=EDM.sel; if(!k)return; edMark('w'+k); edL(k).w=v; edRe();}
 function edHv(v){const k=EDM.sel; if(!k)return; edMark('h'+k); edL(k).h=v; edRe();}
 function edSet(k,v){edMark('s'+k);CFG[k]=v;applyCfg(CFG);buildPage();edIns();}
@@ -1193,23 +1226,31 @@ function edResetAll(){edMark(); CFG.ed={}; CFG.edx=[]; CFG.pal={}; CFG.accent=''
 const edUI=t=>t.closest&&t.closest('.edui,.veil,.toast');
 document.addEventListener('click',e=>{ if(!edOn()||edUI(e.target))return;
   if(e.target.closest('[contenteditable=true]'))return;
+  if(EDM.drag){EDM.drag=0;e.preventDefault();e.stopPropagation();return;}
+  if(e.target.closest('#tabs a')){ edBlur(); EDM.sel=null; EDM.page=0; edHint(''); setTimeout(()=>{if(EDM){edIns();edBar();}},50); return; }
   e.preventDefault();e.stopPropagation();
-  if(EDM.mode==='t'){ const el=txTarget(e.target); if(el)txEdit(el); else{ edBlur(); toast('Это поле меняется не тут (цифры, календарь и лента берутся из дней)'); } }
+  if(e.target.closest('.nav .icon-btn')){ edQuit(); return; }
+  const el=txTarget(e.target), blk=e.target.closest('[data-e]');
+  if(el){ edSel(null); txEdit(el); return; }
+  if(blk){ edBlur(); edSel(blk.dataset.e); return; }
+  edBlur(); edSel(null); edHint('Это место не меняется. Нажми на текст или блок');
 },true);
 function txEdit(el){
   const cur=document.querySelector('[contenteditable=true]'); if(cur&&cur!==el)cur.blur();
   const rich=el.children.length>0, before=rich?el.innerHTML:el.textContent;
   el.setAttribute('contenteditable','true'); el.setAttribute('spellcheck','false'); el.focus({preventScroll:true});
+  EDM.cur=el; edHint('Пишешь. Закончить – нажми мимо или «Готово»');
   try{const r=document.createRange(); r.selectNodeContents(el); r.collapse(false); const s=getSelection(); s.removeAllRanges(); s.addRange(r);}catch(e){}
   el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();el.blur();} if(ev.key==='Escape'){if(rich)el.innerHTML=before;else el.textContent=before; el.blur();}};
   el.addEventListener('blur',function f(){ el.removeEventListener('blur',f); el.removeAttribute('contenteditable'); el.onkeydown=null; if(!EDM)return;
+    setTimeout(()=>{ if(EDM&&EDM.cur===el&&!el.isContentEditable){EDM.cur=null; if(!EDM.sel)edHint('');} },450);
     const after=rich?txClean(el.innerHTML):el.textContent.replace(/\u00a0/g,' ').trim();
     if(after===(rich?txClean(before):before.trim()))return;
     EDM.und.push(edSnap()); EDM.lg=null;
     if(el.dataset.t){ CFG.texts[el.dataset.t]=el.textContent.trim(); }
     else if(el.dataset.e&&el.dataset.tx){ const k=el.dataset.e; if(k.startsWith('x:')){const x=CFG.edx.find(x=>'x:'+x.id===k); if(x)x.t=el.textContent.trim();} else {edO(k).txt=el.textContent.trim(); edClean(k);} }
     else { const k=txKey(el); if(k){ const o=el.dataset.txo!=null?el.dataset.txo:before; if(after===o)delete CFG.tx[k]; else CFG.tx[k]={o,t:after}; el.dataset.txo=o; } }
-    setTimeout(()=>{if(EDM)edBar();},400); toast('Поменял. В конце нажми «Готово»');
+    setTimeout(()=>{if(EDM)edBar();},460); toast('Поменял. В конце нажми «Готово»');
   });
 }
 function edInline(el){
@@ -1219,29 +1260,27 @@ function edInline(el){
   el.addEventListener('blur',function f(){el.removeEventListener('blur',f); el.removeAttribute('contenteditable'); if(EDM&&EDM.sel===el.dataset.e){edTxt(el.textContent); edIns();}});
   el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();el.blur();}};
 }
-document.addEventListener('dblclick',e=>{ if(!edOn()||EDM.mode==='t'||edUI(e.target))return; edInline(e.target.closest('[data-e]')); },true);
+
 document.addEventListener('pointerdown',e=>{
-  if(!edOn()||EDM.mode==='t'||edUI(e.target)&&e.target.id!=='edH')return;
+  if(!edOn()||edUI(e.target)&&e.target.id!=='edH')return;
   if(e.target.closest('[contenteditable=true]'))return;
   if(e.target.id==='edH'){ const el=edEl(); if(!el)return; e.preventDefault(); const k=EDM.sel, r=el.getBoundingClientRect(), sx=e.clientX, sy=e.clientY, w0=r.width, h0=r.height, und=edSnap(); let moved=false;
     const mv=ev=>{moved=true; const P=edL(k); P.w=Math.max(40,Math.round((w0+ev.clientX-sx)/4)*4); P.h=Math.max(24,Math.round((h0+ev.clientY-sy)/4)*4); edStyle(el,CFG.ed[k]);};
     const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up); if(moved){EDM.und.push(und);EDM.lg=null;edBar();}};
     addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up); return; }
-  const el=e.target.closest('[data-e]'); if(!el)return;
+  const el=e.target.closest('[data-e]'); if(!el||EDM.sel!==el.dataset.e)return;
   const k=el.dataset.e;
-  const was=EDM.sel===k;
-  if(!was){ edSel(k); if(e.pointerType!=='mouse')return; }
   if(e.target.closest('input,textarea,select'))return;
-  e.preventDefault();
+  if(e.pointerType==='mouse')e.preventDefault();
   const P0=Object.assign({},(edO(k)[edLay()])||{}), sx=e.clientX, sy=e.clientY, und=edSnap(); let moved=false;
-  const mv=ev=>{const dx=ev.clientX-sx, dy=ev.clientY-sy; if(!moved&&Math.hypot(dx,dy)<4)return; moved=true;
+  const mv=ev=>{const dx=ev.clientX-sx, dy=ev.clientY-sy; if(!moved&&Math.hypot(dx,dy)<6)return; if(!moved)edBlur(); moved=true;
     const P=edL(k); P.x=Math.round(((P0.x||0)+dx)/4)*4; P.y=Math.round(((P0.y||0)+dy)/4)*4; edStyle(el,CFG.ed[k]);};
-  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up); if(moved){EDM.und.push(und);EDM.lg=null;edClean(k);edBar();} else if(was&&el.dataset.tx) edInline(el);};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up); if(moved){EDM.drag=1;setTimeout(()=>{if(EDM)EDM.drag=0;},400);EDM.und.push(und);EDM.lg=null;edClean(k);edBar();}};
   addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up);
 },true);
 addEventListener('keydown',e=>{ if(!edOn())return; const t=e.target; if(t.closest&&t.closest('input,textarea,select,[contenteditable=true]'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();edUndo();}
-  else if(e.key==='Escape')edSel(null);
+  else if(e.key==='Escape'){ if(EDM.sel||EDM.page){edSel(null);EDM.page=0;edIns();edBar();} else edQuit(); }
   else if(EDM.sel&&e.key.startsWith('Arrow')){e.preventDefault(); const s=e.shiftKey?20:2; edNudge(e.key==='ArrowLeft'?-s:e.key==='ArrowRight'?s:0,e.key==='ArrowUp'?-s:e.key==='ArrowDown'?s:0);}
   else if(EDM.sel&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault(); EDM.sel.startsWith('x:')?edDel():edHide();}
 });
