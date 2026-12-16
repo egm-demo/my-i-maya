@@ -1,5 +1,5 @@
 // «Мы»: мгновенный запуск и кэш фото
-const V='my-shell-7', MEDIA='my-media-1';
+const V='my-shell-8', MEDIA='my-media-1';
 const SHELL=['./','index.html','manifest.webmanifest','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).catch(()=>{}).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==MEDIA).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
