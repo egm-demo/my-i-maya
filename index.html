@@ -23,7 +23,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg) var(--bgimg,none) center/cover fixed;color:var(--ink);font:16px/1.4 var(--bf);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;transition:background-color .4s,color .4s}
+html{background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{background:transparent;overscroll-behavior-y:none;color:var(--ink);font:16px/1.4 var(--bf);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;transition:background-color .4s,color .4s}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:var(--pat,none);background-size:var(--patsize,64px);pointer-events:none}
 body.blobs::after{content:"";position:fixed;inset:-20vmax;z-index:-2;pointer-events:none;
   background:radial-gradient(40vmax 40vmax at 15% 10%,color-mix(in srgb,var(--acc) 22%,transparent) 0,transparent 60%),
@@ -311,6 +312,14 @@ footer{margin:40px auto 0;text-align:center;width:max-content;max-width:100%;pad
   .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
+/* плавность */
+#bgl{position:fixed;inset:0;z-index:-3;background:var(--bg) var(--bgimg,none) center/cover no-repeat;pointer-events:none;transform:translateZ(0);transition:background-color .4s}
+button,a,.mt,.fc,.cell{touch-action:manipulation}
+@media(max-width:899px){
+  .stat,.m,.fc,footer{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .gl,.card{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+@media(prefers-reduced-motion:reduce){.view-in{animation:none}}
 /* редактор страницы */
 #sections{position:relative}
 .xel{position:absolute;left:0;top:0;z-index:5;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -352,12 +361,14 @@ body.editing .ph-card:hover>img{transform:none}
 .edhint{opacity:.72;margin-top:8px}
 .edsel{position:fixed;z-index:128;pointer-events:none;border:2px solid #fffa00;border-radius:10px;display:none}
 .edtag{position:absolute;left:-2px;top:-25px;background:#fffa00;color:#2a2a2a;font-weight:600;font-size:11px;line-height:1;padding:6px 8px;border-radius:8px;white-space:nowrap}
-.edh{position:absolute;width:22px;height:22px;border-radius:50%;background:#fffa00;border:4px solid #2a2a2a;pointer-events:auto;cursor:nwse-resize;touch-action:none}
+.edh::before{content:"";position:absolute;inset:-12px}
+.edh{position:absolute;width:28px;height:28px;border-radius:50%;background:#fffa00;border:4px solid #2a2a2a;pointer-events:auto;cursor:nwse-resize;touch-action:none}
 .edopen{width:100%;margin:2px 0 14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="bgl" aria-hidden="true"></div>
 <div class="shell">
   <nav class="nav"><span class="brand" data-t="brand" onclick="go(visTabs()[0])"></span><div class="ntabs" id="tabs"></div><span class="sp"></span><button class="icon-btn" onclick="openAdmin()" aria-label="настройки"><svg class="i" viewBox="0 0 24 24" style="stroke-width:1.6"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button></nav>
   <main id="sections"></main>
@@ -447,13 +458,32 @@ async function api(a,data){
   return j;
 }
 const mURL=id=>API+'?a=m&p='+id+'&k='+encodeURIComponent(KEY);
-let DAYS={};
+let DAYS={}, LSIG=localStorage.getItem('us_list')||'';
+try{ if(LSIG){const j0=JSON.parse(LSIG); DAYS=j0.days||{};} }catch(e){LSIG='';}
 async function loadAll(){
   const r=await fetch(API+'?a=list&k='+encodeURIComponent(KEY),{cache:'no-store'});
-  const j=await r.json(); if(j.error) throw new Error(j.error);
+  const txt=await r.text(); const j=JSON.parse(txt); if(j.error) throw new Error(j.error);
+  if(txt===LSIG) return false;
+  LSIG=txt; try{localStorage.setItem('us_list',txt);}catch(e){}
   if(j.settings&&j.settings.start){Object.assign(S,j.settings); saveS();}
   if(j.config&&typeof j.config==='object'){CFG=mig(Object.assign(clone(DEF_CFG),j.config),j.config); localStorage.setItem('us_cfg',JSON.stringify(CFG));}
   DAYS=j.days||{};
+  return true;
+}
+/* сохранение настроек без затирания правок второго телефона: берём свежий конфиг с сервера и кладём сверху только то, что поменяли мы */
+async function pushCfg(base){
+  try{ const r=await fetch(API+'?a=list&k='+encodeURIComponent(KEY),{cache:'no-store'}); const j=await r.json();
+    if(base&&j.config&&typeof j.config==='object'&&!Array.isArray(j.config)){
+      const R=mig(Object.assign(clone(DEF_CFG),j.config),j.config), B=JSON.parse(base), M=CFG, J=JSON.stringify;
+      for(const k of new Set([...Object.keys(M),...Object.keys(B)])){
+        if(k==='ed'){const be=B.ed||{},me=M.ed||{}; R.ed=R.ed||{}; for(const e of new Set([...Object.keys(me),...Object.keys(be)])) if(J(me[e])!==J(be[e])){ if(me[e]===undefined)delete R.ed[e]; else R.ed[e]=me[e]; }}
+        else if(J(M[k])!==J(B[k])) R[k]=M[k];
+      }
+      CFG=R;
+    } }catch(e){}
+  CFG.ts=Date.now(); localStorage.setItem('us_cfg',JSON.stringify(CFG)); applyCfg(CFG); buildPage();
+  await api('cfg',{cfg:JSON.stringify(CFG)});
+  LSIG=''; 
 }
 async function upload(blob,ext,onp){
   const uid=rhex(24), CH=1024*1024, n=blob.size; let off=0;
@@ -542,15 +572,16 @@ function sectionHTML(id){
   if(id==='feed') return `<section class="view-in"><div class="vh"><div><div class="cap">${esc(T('feedCap'))}</div><h2>${esc(T('feedTitle'))}</h2></div></div><div class="feed ${CFG.feed==='polaroid'?'pol':''}" id="feed"></div></section>`;
   return '';
 }
-let TAB=localStorage.getItem('us_tab')||'hero', animated=false;
+let TAB=localStorage.getItem('us_tab')||'hero', animated=false, ANIM=true;
 const visTabs=()=>[...CFG.order.filter(k=>SECTIONS[k]),...Object.keys(SECTIONS).filter(k=>!CFG.order.includes(k))].filter(k=>!CFG.hidden.includes(k));
 function placePill(){const a=document.querySelector('#tabs a.on'),p=$('pill');if(!a||!p)return;p.style.left=a.offsetLeft+'px';p.style.width=a.offsetWidth+'px';}
-function go(k){if(!SECTIONS[k])return;if(ED&&ED.dirty)flushNote();TAB=k;localStorage.setItem('us_tab',k);buildPage();scrollTo({top:0,behavior:'smooth'});}
+function go(k){if(!SECTIONS[k])return;if(ED&&ED.dirty)flushNote();TAB=k;localStorage.setItem('us_tab',k);ANIM=true;buildPage();scrollTo({top:0,behavior:'smooth'});}
 function buildPage(){
   const tabs=visTabs(); if(!tabs.length)tabs.push('hero'); if(!tabs.includes(TAB))TAB=tabs[0];
   $('tabs').innerHTML='<span class="pill" id="pill"></span>'+tabs.map(k=>`<a class="${k===TAB?'on':''}" onclick="go('${k}')">${SECTIONS[k]}</a>`).join('');
   requestAnimationFrame(placePill);
   $('sections').innerHTML=sectionHTML(TAB);
+  if(!ANIM)$('sections').querySelectorAll('.view-in').forEach(e=>e.classList.remove('view-in')); ANIM=false;
   renderAll();
 }
 addEventListener('resize',()=>placePill());
@@ -865,11 +896,12 @@ async function saveAdmin(){
   c.events=(c.events||[]).filter(e=>e.d&&e.t&&e.t.trim());
   for(const k in c.texts) if(!String(c.texts[k]).trim()) delete c.texts[k];
   const sChanged=s.a!==S.a||s.b!==S.b||s.start!==S.start;
+  const base=JSON.stringify(CFG);
   CFG=c; localStorage.setItem('us_cfg',JSON.stringify(CFG));
   Object.assign(S,{a:s.a.trim()||'Я',b:s.b.trim()||'Майя',start:s.start||S.start}); saveS();
   ADM=null; closeSheet(); applyCfg(CFG); buildPage();
   if(!KEY){toast('Сохранено на этом телефоне');return;}
-  try{ await api('cfg',{cfg:JSON.stringify(CFG)}); if(sChanged) await api('settings',{na:S.a,nb:S.b,start:S.start}); toast('Сохранено для обоих'); }
+  try{ await pushCfg(base); if(sChanged) await api('settings',{na:S.a,nb:S.b,start:S.start}); toast('Сохранено для обоих'); }
   catch(e){ toast('Сохранилось только тут, нет связи'); }
 }
 function exportData(){
@@ -936,18 +968,18 @@ function edStart(){
   EDM={orig:edSnap(),und:[],sel:null,lg:null,lt:0};
   document.body.classList.add('editing'); $('edBar').hidden=false; $('edIns').hidden=false;
   buildPage(); edBar(); edIns(); edLoop();
-  toast(wide()?'Тащи блоки мышкой, двойной клик – править текст':'Нажми на блок, потом тащи пальцем');
+  toast('Нажми на надпись дважды – и правь текст');
 }
 function edEnd(save){
   if(!EDM)return;
   if(!save){ Object.assign(CFG,JSON.parse(EDM.orig)); }
-  const ch=edSnap()!==EDM.orig;
+  const ch=edSnap()!==EDM.orig, base=EDM.orig;
   EDM=null; document.body.classList.remove('editing'); $('edBar').hidden=true; $('edIns').hidden=true; $('edSel').style.display='none';
   document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   applyCfg(CFG); buildPage();
   if(save&&ch){ localStorage.setItem('us_cfg',JSON.stringify(CFG));
     if(!KEY){toast('Сохранено на этом телефоне');return;}
-    api('cfg',{cfg:JSON.stringify(CFG)}).then(()=>toast('Сохранено для обоих')).catch(()=>toast('Сохранилось только тут, нет связи')); }
+    pushCfg(base).then(()=>toast('Сохранено для обоих')).catch(()=>toast('Сохранилось только тут, нет связи')); }
   else toast(save?'Ничего не менялось':'Правки отменены');
 }
 function edBar(){
@@ -969,7 +1001,7 @@ function edBox(){
   if(!el||!edOn()){b.style.display='none';return;}
   const r=el.getBoundingClientRect(); Object.assign(b.style,{display:'block',left:r.left-3+'px',top:r.top-3+'px',width:r.width+6+'px',height:r.height+6+'px'});
   $('edTag').textContent=el.dataset.el||'';
-  const H=$('edH'), hl=Math.min(r.width-8, innerWidth-r.left-22), ht=Math.min(r.height-8, innerHeight-r.top-22);
+  const H=$('edH'), hl=Math.min(r.width-12, innerWidth-r.left-32), ht=Math.min(r.height-12, innerHeight-r.top-32);
   H.style.left=hl+'px'; H.style.top=ht+'px';
 }
 function edLoop(){ if(!EDM)return; edBox(); requestAnimationFrame(edLoop); }
@@ -979,7 +1011,7 @@ function rng(lab,val,min,max,fn,unit){return `<label>${lab}</label><div class="r
 function edIns(){
   if(!EDM)return; const box=$('edIns'), el=edEl();
   if(!el){ EDM.sel=null; const P=CFG.pal||{}, t=THEMES[CFG.theme]||THEMES.aquarius;
-    box.innerHTML=`<div class="edhd"><b>Вся страница</b></div><div class="edhint">${wide()?'Нажми на любой блок или надпись, чтобы выбрать. Тащи мышкой, жёлтый кружок в углу – размер. Двойной клик – править текст.':'Нажми на блок, чтобы выбрать, потом тащи его пальцем. Жёлтый кружок в углу – размер.'}</div>
+    box.innerHTML=`<div class="edhd"><b>Вся страница</b></div><div class="edhint">${wide()?'Клик – выбрать блок, тащи мышкой. Клик по выбранной надписи – править текст. Жёлтый кружок – размер.':'Нажми – выбрать. Нажми ещё раз на надпись – правишь текст прямо тут. Тащи пальцем – двигать, жёлтый кружок – размер.'}</div>
     <label>тема</label><select onchange="edSet('theme',this.value)">${Object.entries(THEMES).map(([k,v])=>`<option value="${k}" ${k===CFG.theme?'selected':''}>${v.n}</option>`).join('')}</select>
     <label>акцент</label>${swatches('edAcc',CFG.accent||t.acc,1)}
     <label>фон страницы</label>${swatches('edPal_bg',P.bg||'',1)}
@@ -997,6 +1029,9 @@ function edIns(){
   const txt=isX?((CFG.edx.find(x=>'x:'+x.id===k)||{}).t||''):(o.txt!=null?o.txt:el.textContent);
   box.innerHTML=`<div class="edhd"><b>${esc(el.dataset.el||'')}</b><button onclick="edSel(null)">×</button></div>
    ${tx?`<label>текст</label><textarea rows="3" oninput="edTxt(this.value)">${esc(txt)}</textarea>`:''}
+   ${tx?`<div class="eo" style="margin-top:10px"><button class="on" onclick="edInline(edEl())">✎ править текст прямо на странице</button></div>`:''}
+   ${rng('ширина',Math.round(L.w||el.getBoundingClientRect().width),60,Math.max(400,Math.round(innerWidth)),'edWv','px')}
+   ${rng('высота',Math.round(L.h||el.getBoundingClientRect().height),24,Math.max(900,Math.round(innerHeight)),'edHv','px')}
    ${rng('размер текста',o.fs||100,40,300,'edFs','%')}
    <label>цвет текста</label>${swatches('edC',o.c||'',1)}
    <label>фон</label>${swatches('edBg',o.bg||'',1)}
@@ -1009,6 +1044,8 @@ function edIns(){
    <div class="edhint" style="margin-top:12px">Положение и размер для компьютера и телефона хранятся отдельно, цвета и тексты общие.</div>`;
 }
 function edRe(){ edApply(); edBar(); }
+function edWv(v){const k=EDM.sel; if(!k)return; edMark('w'+k); edL(k).w=v; edRe();}
+function edHv(v){const k=EDM.sel; if(!k)return; edMark('h'+k); edL(k).h=v; edRe();}
 function edSet(k,v){edMark('s'+k);CFG[k]=v;applyCfg(CFG);buildPage();edIns();}
 function edAcc(v){edMark('acc');CFG.accent=v;applyCfg(CFG);edIns();}
 function edPalSet(k,v){edMark('pal'+k);CFG.pal=CFG.pal||{}; if(v)CFG.pal[k]=v; else delete CFG.pal[k]; applyCfg(CFG);edIns();}
@@ -1039,13 +1076,14 @@ function edResetAll(){edMark(); CFG.ed={}; CFG.edx=[]; CFG.pal={}; CFG.accent=''
 /* --- мышь и палец --- */
 const edUI=t=>t.closest&&t.closest('.edui,.veil,.toast');
 document.addEventListener('click',e=>{ if(edOn()&&!edUI(e.target)){e.preventDefault();e.stopPropagation();} },true);
-document.addEventListener('dblclick',e=>{
-  if(!edOn()||edUI(e.target))return; const el=e.target.closest('[data-e]'); if(!el||!el.dataset.tx)return;
+function edInline(el){
+  if(!el||!el.dataset.tx||el.getAttribute('contenteditable')==='true')return;
   edSel(el.dataset.e); el.setAttribute('contenteditable','true'); el.focus();
   const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r);
   el.addEventListener('blur',function f(){el.removeEventListener('blur',f); el.removeAttribute('contenteditable'); if(EDM&&EDM.sel===el.dataset.e){edTxt(el.textContent); edIns();}});
-  el.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();el.blur();}});
-},true);
+  el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();el.blur();}};
+}
+document.addEventListener('dblclick',e=>{ if(!edOn()||edUI(e.target))return; edInline(e.target.closest('[data-e]')); },true);
 document.addEventListener('pointerdown',e=>{
   if(!edOn()||edUI(e.target)&&e.target.id!=='edH')return;
   if(e.target.closest('[contenteditable=true]'))return;
@@ -1055,13 +1093,14 @@ document.addEventListener('pointerdown',e=>{
     addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up); return; }
   const el=e.target.closest('[data-e]'); if(!el)return;
   const k=el.dataset.e;
-  if(EDM.sel!==k){ edSel(k); if(e.pointerType!=='mouse')return; }
+  const was=EDM.sel===k;
+  if(!was){ edSel(k); if(e.pointerType!=='mouse')return; }
   if(e.target.closest('input,textarea,select'))return;
   e.preventDefault();
   const P0=Object.assign({},(edO(k)[edLay()])||{}), sx=e.clientX, sy=e.clientY, und=edSnap(); let moved=false;
   const mv=ev=>{const dx=ev.clientX-sx, dy=ev.clientY-sy; if(!moved&&Math.hypot(dx,dy)<4)return; moved=true;
     const P=edL(k); P.x=Math.round(((P0.x||0)+dx)/4)*4; P.y=Math.round(((P0.y||0)+dy)/4)*4; edStyle(el,CFG.ed[k]);};
-  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up); if(moved){EDM.und.push(und);EDM.lg=null;edClean(k);edBar();}};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up); if(moved){EDM.und.push(und);EDM.lg=null;edClean(k);edBar();} else if(was&&el.dataset.tx) edInline(el);};
   addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up);
 },true);
 addEventListener('keydown',e=>{ if(!edOn())return; const t=e.target; if(t.closest&&t.closest('input,textarea,select,[contenteditable=true]'))return;
@@ -1076,7 +1115,7 @@ let lastW=wide(); addEventListener('resize',()=>{if(wide()!==lastW){lastW=wide()
 async function refresh(){
   if(!KEY)return;
   const busy=()=>sheetOpen||edOn()||(ED&&(ED.dirty||ED.pend.length))||(document.activeElement&&document.activeElement.id==='edNote');
-  try{ await loadAll();
+  try{ const ch=await loadAll(); if(!ch)return;
     if(busy()){renderCal();renderFeed();renderStats();return;}
     if(ED){const D=DAYS[ED.date];ED.note=D?D.note:'';ED.media=D?[...D.media]:[];ED.base=ED.media.map(m=>m.id);}
     applyCfg(CFG); buildPage();
@@ -1084,7 +1123,9 @@ async function refresh(){
 }
 refresh();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
-setInterval(()=>{if(!document.hidden)refresh();},45000);
+setInterval(()=>{if(!document.hidden)refresh();},15000);
+addEventListener('pageshow',()=>refresh());
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
